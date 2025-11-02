@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Stok Bahan Ajar</title>
+  <link rel="stylesheet" href="style1.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Informasi Stok Bahan Ajar</h1>
+  </header>
+
+  <div class="container">
+    <table id="tableStok">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Bahan Ajar</th>
+          <th>Stok</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Tambah Stok Baru</h3>
+    <div class="form-input">
+      <input type="text" id="kodeBaru" placeholder="Kode Bahan Ajar">
+      <input type="text" id="namaBaru" placeholder="Nama Bahan Ajar">
+      <input type="number" id="stokBaru" placeholder="Jumlah Stok">
+      <button onclick="tambahStok()">Tambah</button>
+    </div>
+  </div>
+
+  <script>
+    // Pastikan tabel muncul begitu halaman dibuka
+    document.addEventListener("DOMContentLoaded", tampilkanStok);
+  </script>
+</body>
+</html>

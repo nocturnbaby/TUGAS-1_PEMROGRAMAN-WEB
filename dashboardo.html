@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman Bahan Ajar</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; text-align: center; padding: 30px; }
+    .container { background: white; padding: 20px; border-radius: 10px; width: 350px; margin: auto; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    input { width: 80%; padding: 8px; margin-bottom: 10px; }
+    button { padding: 8px 16px; background-color: #007bff; border: none; color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    .card { background: #e9f5ff; padding: 15px; border-radius: 8px; margin-top: 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Tracking Pengiriman Bahan Ajar</h2>
+    <input type="text" id="noDO" placeholder="Masukkan Nomor DO">
+    <button onclick="cariDO()">CARI</button>
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    const dataDO = [
+      { no: "DO001", nama: "Erika Santoso", status: "Dikemas", ekspedisi: "JNE", tanggal: "10/29/2025", jenis: "Paket A", total: "Rp. 350.000" },
+      { no: "DO002", nama: "Michael Laurensio", status: "Dalam Pengiriman", ekspedisi: "Lion Air", tanggal: "10/27/2025", jenis: "Paket C", total: "Rp. 625.000" },
+      { no: "DO003", nama: "Cindy Bima", status: "Terkirim", ekspedisi: "POS Indonesia", tanggal: "10/25/2025", jenis: "Paket B", total: "Rp. 550.000" }
+    ];
+
+    function cariDO() {
+      const input = document.getElementById("noDO").value.trim().toUpperCase();
+      const hasilDiv = document.getElementById("hasil");
+      const data = dataDO.find(item => item.no === input);
+
+      if (data) {
+        hasilDiv.innerHTML = 
+          <div class="card">
+            <p><strong>Nama Mahasiswa:</strong> ${data.nama}</p>
+            <p><strong>Status Pengiriman:</strong> ${data.status}</p>
+            <p><strong>Ekspedisi:</strong> ${data.ekspedisi}</p>
+            <p><strong>Tanggal Kirim:</strong> ${data.tanggal}</p>
+            <p><strong>Jenis Paket:</strong> ${data.jenis}</p>
+            <p><strong>Total Pembayaran:</strong> ${data.total}</p>
+          </div>
+        ;
+      } else {
+        hasilDiv.innerHTML = <p style="color:red;">Nomor DO Tidak Ditemukan</p>;
+      }
+    }
+  </script>
+</body>
+</html>

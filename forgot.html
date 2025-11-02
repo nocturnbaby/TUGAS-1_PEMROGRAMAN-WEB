@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lupa Password</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Lupa Password</h2>
+
+    <p>Masukkan email Anda untuk menerima link reset passsword.</p>
+    <input type="email" id="email" placeholder="Email" required>
+
+    <button onclick="kirimReset()">Kirim Link Reset</button>
+
+    <div class="link">
+      <a href="index.html">Kembali ke Halaman Login</a>
+    </div>
+  </div>
+
+  <script>
+    function kirimReset() {
+      const email = document.getElementById('email').value;
+
+      if (email) {
+        alert(`Link reset password telah dikirim ke ${email}`);
+        window.location.href = "index.html";
+      } else {
+        alert("Silakan masukkan email terlebih dahulu!");
+      }
+    }
+  </script>
+</body>
+</html>

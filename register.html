@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Daftar Akun Baru</h2>
+
+    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button onclick="daftar()">Daftar</button>
+
+    <div class="link">
+      <a href="index.html">Sudah punya akun? Silakan Login disini!</a>
+    </div>
+  </div>
+
+  <script>
+    function daftar() {
+      const nama = document.getElementById('nama').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      if (nama && email && password) {
+        alert("Register sudah berhasil! Silakan coba login kembali.");
+        window.location.href = "index.html";
+      } else {
+        alert("Harap isi semua data sebelum melakukan register!");
+      }
+    }
+  </script>
+</body>
+</html>
